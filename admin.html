@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MOOV GYM</title>
+    <link rel="icon" type="image/jpeg" href="MOOV1.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="MOOV1.jpg">
+    <link rel="apple-touch-icon" href="MOOV1.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            padding: 120px 0 60px;
+            background: var(--black);
+        }
+        
+        .admin-header {
+            background: var(--dark-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid var(--magenta-primary);
+        }
+        
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--black);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--magenta-primary);
+        }
+        
+        .stat-label {
+            color: var(--light-gray);
+            margin-top: 0.5rem;
+        }
+        
+        .filters {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--black);
+            color: var(--light-gray);
+            border: 2px solid var(--medium-gray);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--magenta-primary);
+            color: var(--white);
+            border-color: var(--magenta-primary);
+        }
+        
+        .receipts-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .receipt-card {
+            background: var(--dark-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--medium-gray);
+            transition: all 0.3s ease;
+        }
+        
+        .receipt-card:hover {
+            border-color: var(--magenta-primary);
+            box-shadow: 0 10px 30px rgba(233, 30, 140, 0.3);
+        }
+        
+        .receipt-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--black);
+        }
+        
+        .receipt-info h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .receipt-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        
+        .receipt-status {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .status-pending {
+            background: #FFA500;
+            color: white;
+        }
+        
+        .status-approved {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-rejected {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .receipt-body {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .receipt-details {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--black);
+            border-radius: 10px;
+        }
+        
+        .detail-label {
+            color: var(--light-gray);
+        }
+        
+        .detail-value {
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .receipt-image-container {
+            background: var(--black);
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .receipt-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .receipt-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .receipt-actions {
+            padding: 1.5rem 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-approve {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-approve:hover {
+            background: #218838;
+        }
+        
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-reject:hover {
+            background: #c82333;
+        }
+        
+        .btn-delete {
+            background: var(--medium-gray);
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background: var(--light-gray);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--light-gray);
+        }
+        
+        .empty-state h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .image-modal.active {
+            display: flex;
+        }
+        
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 15px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            background: var(--magenta-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .export-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--magenta-primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        @media (max-width: 968px) {
+            .receipt-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .receipt-header {
+                grid-template-columns: 1fr;
+            }
+            
+            .receipt-actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="MOOV1.jpg" alt="MOOV Logo" class="logo">
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="admin.html" class="nav-link active">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="container">
+            <div class="admin-header">
+                <h1 class="section-title">
+                    <span class="text-magenta">ADMIN</span>
+                    <span class="text-white">DASHBOARD</span>
+                </h1>
+                <p style="color: var(--light-gray);">Manage membership payments and receipts</p>
+                
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalReceipts">0</div>
+                        <div class="stat-label">Total Submissions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingReceipts">0</div>
+                        <div class="stat-label">Pending Review</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="approvedReceipts">0</div>
+                        <div class="stat-label">Approved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalRevenue">$0</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="approved">Approved</button>
+                <button class="filter-btn" data-filter="rejected">Rejected</button>
+                <button class="export-btn" onclick="exportReceipts()">📥 Export Data</button>
+            </div>
+
+            <div class="receipts-grid" id="receiptsContainer">
+                <!-- Receipts will be loaded here by JavaScript -->
+                <div class="empty-state">
+                    <h3>No Payment Receipts Yet</h3>
+                    <p>Payment receipts will appear here once customers submit them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal" onclick="closeImageModal()">&times;</span>
+        <img id="modalImage" src="" alt="Receipt">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="MOOV1.jpg" alt="MOOV Logo" class="footer-logo">
+                    <p>Transform your body, elevate your mind, and unlock your true potential at MOOV GYM.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Bablieh Main Road<br>Facing Wehbi Center<br><br>
+                    📞 +961 76 752 288<br>
+                    📧 moov_gym@hotmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MOOV GYM. All rights reserved. | Designed with 💪 and ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+

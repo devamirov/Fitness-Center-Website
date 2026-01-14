@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - MOOV GYM</title>
+    <link rel="icon" type="image/jpeg" href="MOOV1.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="MOOV1.jpg">
+    <link rel="apple-touch-icon" href="MOOV1.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        .payment-container {
+            min-height: 100vh;
+            padding: 120px 0 60px;
+            background: var(--black);
+        }
+        
+        .payment-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .payment-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .step {
+            background: var(--dark-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .step.active {
+            border-color: var(--magenta-primary);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--magenta-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1rem;
+        }
+        
+        .step h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .step p {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .payment-content {
+            background: var(--dark-gray);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid var(--magenta-primary);
+        }
+        
+        .plan-selection {
+            margin-bottom: 3rem;
+        }
+        
+        .plan-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .plan-card {
+            background: var(--black);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .plan-card:hover,
+        .plan-card.selected {
+            border-color: var(--magenta-primary);
+            box-shadow: 0 10px 30px rgba(233, 30, 140, 0.3);
+        }
+        
+        .plan-card.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            background: var(--magenta-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+        
+        .plan-card {
+            position: relative;
+        }
+        
+        .plan-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            color: var(--magenta-primary);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--light-gray);
+        }
+        
+        .plan-features {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .plan-features li {
+            padding: 0.5rem 0;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .whish-payment-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--black);
+            border-radius: 15px;
+        }
+        
+        .whish-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .whish-logo {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .whish-logo h2 {
+            color: #1a1a1a;
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .payment-details {
+            background: var(--dark-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-details h4 {
+            color: var(--magenta-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .payment-info {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--black);
+            border-radius: 10px;
+        }
+        
+        .info-label {
+            color: var(--light-gray);
+        }
+        
+        .info-value {
+            color: var(--white);
+            font-weight: 700;
+        }
+        
+        .copy-btn {
+            background: var(--magenta-primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: var(--magenta-dark);
+        }
+        
+        .receipt-upload {
+            margin-top: 2rem;
+        }
+        
+        .upload-area {
+            border: 3px dashed var(--magenta-primary);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--dark-gray);
+        }
+        
+        .upload-area:hover,
+        .upload-area.dragover {
+            background: rgba(233, 30, 140, 0.1);
+            border-style: solid;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--magenta-primary);
+        }
+        
+        .upload-text {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .upload-hint {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        #receiptFile {
+            display: none;
+        }
+        
+        .preview-container {
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .preview-container.active {
+            display: block;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 15px;
+            margin: 1rem auto;
+            display: block;
+        }
+        
+        .submit-section {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--magenta-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--black);
+            border: 2px solid var(--medium-gray);
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--magenta-primary);
+        }
+        
+        .instructions {
+            background: var(--medium-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--magenta-primary);
+        }
+        
+        .instructions h4 {
+            color: var(--magenta-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .instructions ol {
+            color: var(--off-white);
+            line-height: 2;
+            padding-left: 1.5rem;
+        }
+        
+        .instructions ol li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .qr-code-container {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .qr-code-wrapper {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            display: inline-block;
+            max-width: 100%;
+        }
+        
+        .qr-code-box {
+            width: 200px;
+            height: 200px;
+            background: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 968px) {
+            .payment-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .plan-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .qr-code-wrapper {
+                padding: 1.5rem;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            
+            .qr-code-box {
+                width: 180px;
+                height: 180px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .qr-code-wrapper {
+                padding: 1rem;
+            }
+            
+            .qr-code-box {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .qr-code-box p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="MOOV1.jpg" alt="MOOV Logo" class="logo">
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#classes" class="nav-link">Classes</a></li>
+                <li><a href="index.html#trainers" class="nav-link">Trainers</a></li>
+                <li><a href="index.html#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="payment-container">
+        <div class="payment-wrapper">
+            <div class="payment-header">
+                <h1 class="section-title">
+                    <span class="text-magenta">SECURE</span>
+                    <span class="text-white">PAYMENT</span>
+                </h1>
+                <p style="color: var(--light-gray); font-size: 1.1rem;">Complete your membership subscription</p>
+            </div>
+
+            <div class="payment-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <h3>Choose Plan</h3>
+                    <p>Select your membership</p>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <h3>Pay with Whish</h3>
+                    <p>Complete payment</p>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <h3>Upload Receipt</h3>
+                    <p>Submit confirmation</p>
+                </div>
+            </div>
+
+            <div class="payment-content">
+                <!-- Step 1: Plan Selection -->
+                <div id="planSelection" class="plan-selection">
+                    <h2 style="color: var(--white); margin-bottom: 1rem;">Select Your Membership Plan</h2>
+                    <p style="color: var(--light-gray); margin-bottom: 2rem;">Choose the plan that best fits your fitness goals</p>
+                    
+                    <div class="plan-cards" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                        <div class="plan-card" data-plan="basic" data-price="40" data-duration="1 month">
+                            <div class="plan-name">Basic</div>
+                            <div class="plan-price">$40<span>/1 month</span></div>
+                            <ul class="plan-features">
+                                <li>✓ Access to gym equipment</li>
+                                <li>✓ Locker room access</li>
+                                <li>✓ 2 group classes per week</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="plan-card" data-plan="pro" data-price="100" data-duration="3 months">
+                            <div class="plan-name">Pro</div>
+                            <div class="plan-price">$100<span>/3 months</span></div>
+                            <ul class="plan-features">
+                                <li>✓ All Basic features</li>
+                                <li>✓ Unlimited group classes</li>
+                                <li>✓ 4 personal training sessions/month</li>
+                                <li>✓ Nutritional guidance</li>
+                                <li>✓ 24/7 access</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="plan-card" data-plan="elite" data-price="200" data-duration="6 months">
+                            <div class="plan-name">Elite</div>
+                            <div class="plan-price">$200<span>/6 months</span></div>
+                            <ul class="plan-features">
+                                <li>✓ All Pro features</li>
+                                <li>✓ Premium locker room</li>
+                                <li>✓ Unlimited personal training</li>
+                                <li>✓ Custom meal plans</li>
+                                <li>✓ 24/7 VIP access</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button id="continueToPayment" class="btn btn-primary" disabled>Continue to Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Whish Money Payment -->
+                <div id="whishPayment" style="display: none;">
+                    <div class="instructions">
+                        <h4>📱 How to Pay with Whish Money</h4>
+                        <ol>
+                            <li>Open your Whish Money app on your mobile phone</li>
+                            <li>Select "Send Money" or "Transfer"</li>
+                            <li>Enter the phone number or scan the QR code below</li>
+                            <li>Enter the exact amount shown below</li>
+                            <li>Complete the payment and take a screenshot of the receipt</li>
+                            <li>Upload your receipt below to confirm your membership</li>
+                        </ol>
+                    </div>
+
+                    <div class="whish-payment-section">
+                        <div class="whish-info">
+                            <div class="whish-logo">
+                                <h2>💳 WHISH MONEY</h2>
+                            </div>
+                            <p style="color: var(--light-gray);">Lebanon's Mobile Payment Solution</p>
+                        </div>
+
+                        <div class="payment-details">
+                            <h4>Payment Information</h4>
+                            <div class="payment-info">
+                                <div class="info-row">
+                                    <span class="info-label">Whish Phone Number:</span>
+                                    <span class="info-value">
+                                        +961 76 752 288
+                                        <button class="copy-btn" onclick="copyToClipboard('+96176752288')">Copy</button>
+                                    </span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Account Name:</span>
+                                    <span class="info-value">MOOV GYM</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Selected Plan:</span>
+                                    <span class="info-value" id="selectedPlanName">-</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Amount to Pay:</span>
+                                    <span class="info-value" id="amountToPay" style="color: var(--magenta-primary); font-size: 1.5rem;">$0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code for Whish Payment -->
+                        <div class="qr-code-container">
+                            <div class="qr-code-wrapper">
+                                <div class="qr-code-box">
+                                    <p style="color: var(--black); font-weight: 600; text-align: center;">QR Code<br>+961 76 752 288</p>
+                                </div>
+                                <p style="color: var(--black); margin-top: 1rem; font-weight: 600;">Scan to pay with Whish</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button id="continueToReceipt" class="btn btn-primary">I've Completed Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Receipt Upload -->
+                <div id="receiptUpload" style="display: none;">
+                    <h2 style="color: var(--white); margin-bottom: 1rem; text-align: center;">Upload Your Payment Receipt</h2>
+                    <p style="color: var(--light-gray); margin-bottom: 2rem; text-align: center;">
+                        Please upload a screenshot of your Whish Money payment confirmation
+                    </p>
+
+                    <form id="receiptForm">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="memberName" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email Address (Optional)</label>
+                            <input type="email" id="memberEmail" placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="memberPhone" required placeholder="+961 XX XXX XXX">
+                        </div>
+
+                        <div class="receipt-upload">
+                            <label style="display: block; color: var(--magenta-primary); font-weight: 600; margin-bottom: 1rem;">
+                                Payment Receipt *
+                            </label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📤</div>
+                                <p class="upload-text">Click to upload or drag & drop</p>
+                                <p class="upload-hint">PNG, JPG up to 5MB</p>
+                                <input type="file" id="receiptFile" accept="image/*" required>
+                            </div>
+                            
+                            <div class="preview-container" id="previewContainer">
+                                <h4 style="color: var(--magenta-primary); margin-bottom: 1rem;">Receipt Preview:</h4>
+                                <img id="previewImage" class="preview-image" alt="Receipt preview">
+                                <button type="button" class="btn btn-secondary" onclick="removeReceipt()" style="margin-top: 1rem;">Remove</button>
+                            </div>
+                        </div>
+
+                        <div class="submit-section">
+                            <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 1.2rem 3rem;">
+                                Submit Receipt & Complete Registration
+                            </button>
+                            <p style="color: var(--light-gray); margin-top: 1rem; font-size: 0.9rem;">
+                                We'll verify your payment and activate your membership within 24 hours
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-icon">✓</div>
+            <h2>Payment Receipt Submitted!</h2>
+            <p>Thank you for your payment. We'll verify your receipt and activate your membership within 24 hours. Check your email for confirmation.</p>
+            <button class="btn btn-primary" onclick="window.location.href='index.html'">Back to Home</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="MOOV1.jpg" alt="MOOV Logo" class="footer-logo">
+                    <p>Transform your body, elevate your mind, and unlock your true potential at MOOV GYM.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1D1p5uN6YN/?mibextid=wwXIfr" target="_blank" class="social-link" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/moov.gym?igsh=d3QyaGRyZ2MwdzFr" target="_blank" class="social-link" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/96176752288" target="_blank" class="social-link" aria-label="WhatsApp">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Bablieh Main Road<br>Facing Wehbi Center<br><br>
+                    📞 +961 76 752 288<br>
+                    📧 moov_gym@hotmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 MOOV GYM. All rights reserved. | Designed with 💪 and ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/96176752288" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <script src="payment.js"></script>
+</body>
+</html>
+
