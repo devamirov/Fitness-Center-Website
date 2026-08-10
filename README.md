@@ -1,6 +1,10 @@
-# Fitness Center Website
+<p align="center">
+  <img src="./assets/Fitness-Center-Website-logo.svg" width="180">
+</p>
 
-**Type:** Gym / fitness marketing website  
+<h1 align="center">Moov Gym</h1>
+
+**Type:** Gym / fitness website  
 **Stack:** HTML, CSS, JS  
 **Live:** https://moovgym.online  
 
