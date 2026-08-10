@@ -6,9 +6,9 @@
 # Run from your LOCAL machine (Kali)
 # ========================================
 
-SERVER_IP="YOUR_SERVER_IP_OR_HOST"
+SERVER_IP="${DEPLOY_SERVER:-YOUR_SERVER_IP_OR_HOST}"
 SERVER_USER="root"
-SSH_KEY="$HOME/.ssh/contabo_key"
+SSH_KEY="$HOME/.ssh/YOUR_SSH_KEY"
 
 # Colors
 GREEN='\033[0;32m'
@@ -31,7 +31,7 @@ ssh -i "$SSH_KEY" "$SERVER_USER@$SERVER_IP" "mkdir -p /var/www/moovgym.online /v
 
 rsync -avz --progress \
     -e "ssh -i $SSH_KEY" \
-    "/home/zogz/Desktop/MOOV GYM/" \
+    "${DEPLOY_LOCAL_DIR:-.} GYM/" \
     "$SERVER_USER@$SERVER_IP:/var/www/moovgym.online/"
 
 echo -e "${GREEN}✓ Files uploaded${NC}"

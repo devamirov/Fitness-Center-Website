@@ -6,9 +6,9 @@
 # ========================================
 
 # Configuration
-SERVER_IP="YOUR_SERVER_IP_OR_HOST"
+SERVER_IP="${DEPLOY_SERVER:-YOUR_SERVER_IP_OR_HOST}"
 SERVER_USER="root"
-SSH_KEY="$HOME/.ssh/contabo_key"
+SSH_KEY="$HOME/.ssh/YOUR_SSH_KEY"
 
 # Colors
 GREEN='\033[0;32m'
@@ -32,9 +32,9 @@ if [ ! -f "$SSH_KEY" ]; then
     echo "Common locations:"
     echo "  - $HOME/.ssh/id_ed25519"
     echo "  - $HOME/.ssh/id_ed25519"
-    echo "  - ~/Downloads/contabo-key.pem"
+    echo "  - ~/Downloads/YOUR_SSH_KEY"
     echo ""
-    echo "Find your key with: find ~ -name '*contabo*' -o -name '*.pem' 2>/dev/null"
+    echo "Find your key with: find ~ -name '*YOUR_SSH_KEY' -o -name '*.pem' 2>/dev/null"
     exit 1
 fi
 
@@ -82,7 +82,7 @@ echo -e "${YELLOW}Uploading MOOV GYM website...${NC}"
 
 rsync -avz --progress \
     -e "ssh -i $SSH_KEY" \
-    "/home/zogz/Desktop/MOOV GYM/" \
+    "${DEPLOY_LOCAL_DIR:-.} GYM/" \
     "$SERVER_USER@$SERVER_IP:/var/www/moovgym.online/"
 
 echo -e "${GREEN}✓ MOOV GYM uploaded${NC}"
@@ -91,12 +91,12 @@ echo -e "${GREEN}✓ MOOV GYM uploaded${NC}"
 # Step 4: Upload Dr. Ali Gharib Website
 # ========================================
 
-if [ -d "/home/zogz/Desktop/Dr. Ali Gharib" ]; then
+if [ -d "${DEPLOY_LOCAL_DIR:-.} Ali Gharib" ]; then
     echo -e "${YELLOW}Uploading Dr. Ali Gharib website...${NC}"
     
     rsync -avz --progress \
         -e "ssh -i $SSH_KEY" \
-        "/home/zogz/Desktop/Dr. Ali Gharib/" \
+        "${DEPLOY_LOCAL_DIR:-.} Ali Gharib/" \
         "$SERVER_USER@$SERVER_IP:/var/www/draligharib.online/"
     
     echo -e "${GREEN}✓ Dr. Ali Gharib uploaded${NC}"
@@ -110,7 +110,7 @@ fi
 
 echo -e "${YELLOW}Uploading server setup script...${NC}"
 
-scp -i "$SSH_KEY" "/home/zogz/Desktop/MOOV GYM/deploy-server.sh" "$SERVER_USER@$SERVER_IP:/tmp/"
+scp -i "$SSH_KEY" "${DEPLOY_LOCAL_DIR:-.} GYM/deploy-server.sh" "$SERVER_USER@$SERVER_IP:/tmp/"
 
 echo -e "${YELLOW}Running server setup (Apache + SSL)...${NC}"
 
