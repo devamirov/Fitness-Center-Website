@@ -6,7 +6,7 @@
 # ========================================
 
 # Configuration
-SERVER_IP="75.119.155.9"
+SERVER_IP="YOUR_SERVER_IP_OR_HOST"
 SERVER_USER="root"
 SSH_KEY="$HOME/.ssh/contabo_key"
 
@@ -30,8 +30,8 @@ if [ ! -f "$SSH_KEY" ]; then
     echo ""
     echo "Please update the SSH_KEY variable in this script with your actual key path"
     echo "Common locations:"
-    echo "  - ~/.ssh/contabo.pem"
-    echo "  - ~/.ssh/id_rsa"
+    echo "  - $HOME/.ssh/id_ed25519"
+    echo "  - $HOME/.ssh/id_ed25519"
     echo "  - ~/Downloads/contabo-key.pem"
     echo ""
     echo "Find your key with: find ~ -name '*contabo*' -o -name '*.pem' 2>/dev/null"

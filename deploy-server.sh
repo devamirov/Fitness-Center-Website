@@ -2,7 +2,7 @@
 
 # ========================================
 # MOOV GYM & Dr. Ali Gharib - Server Setup Script
-# Run this script on your Contabo server (75.119.155.9)
+# Run this script on your Contabo server (YOUR_SERVER_IP_OR_HOST)
 # ========================================
 
 echo "=========================================="

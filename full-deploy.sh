@@ -6,7 +6,7 @@
 # Run from your LOCAL machine (Kali)
 # ========================================
 
-SERVER_IP="75.119.155.9"
+SERVER_IP="YOUR_SERVER_IP_OR_HOST"
 SERVER_USER="root"
 SSH_KEY="$HOME/.ssh/contabo_key"
 
